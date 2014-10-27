@@ -1,1 +1,0 @@
-Collection of Omniscient Articles and Tutorials

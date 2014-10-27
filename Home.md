@@ -1,1 +1,1 @@
-Welcome to the omniscient wiki!
+Collection of Omniscient Articles and Tutorials

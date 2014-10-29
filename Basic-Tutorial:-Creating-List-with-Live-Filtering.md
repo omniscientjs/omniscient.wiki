@@ -1,5 +1,7 @@
 If you haven't read the Omniscient introduction article yet, you should probably [read it before you get started](http://open.bekk.no/easier-reasoning-with-unidirectional-dataflow-and-immutable-data) on this tutorial. The previous article in this series introduces the concepts and architecture. In this example we will see how we can use [React](https://github.com/facebook/react), [Omniscient.js](https://github.com/omniscientjs/omniscient), and [Immutable.js](https://github.com/facebook/immutable-js) a rudimentary search filtering of javascript libraries and frameworks. You can see a [running demo on the Omniscient homepage](http://omniscientjs.github.io/examples/#search) and the [complete source code on Github](https://github.com/omniscientjs/omniscientjs.github.io/blob/master/examples/search/index.js). After we've implemented the example, we'll look into how we can debug an Omniscient application, and see what components get re-rendered.
 
+*Note: This tutorial was updated October 29. 2014, to match React `v0.12.0` and Omniscient `v2.0.0`. See the [tutorial for React `pre v0.12` and Omniscient pre `v2.0.0`](https://github.com/omniscientjs/omniscient/wiki/Basic-Tutorial:-Creating-List-with-Live-Filtering/7567f0991ce2a8915b27d375af96c4a3d41c0fe3)
+
 For this example, we're creating a small application where we can search for different javascript libraries and frameworks. We should start by requiring the modules we want to use. A basic stack with Omniscient is React, immstruct and of course Omniscient (amd Immutable.js wrapped through immstruct).
 
 ```js
@@ -55,7 +57,7 @@ render();
 structure.on('swap', render);
 
 function render () {
-  React.renderComponent(
+  React.render(
     Search(structure.cursor()),
     document.body
   );
@@ -67,14 +69,14 @@ Remember, `structure` is the immutable structure we created, and it emits event,
 Now we us start implementing `Search`, which will consist of a `SearchBox` and a set of `Matches`. This is pretty straight forward, we are simply making HTML elements and describing our view in a declarative way using components. Much like doing markup, but in Javascript.
 
 ```js
-var Search = component('Search', function (cursor) {
+var Search = component('Search', function (props) {
   return React.DOM.div({ },
-              SearchBox(cursor.cursor('search')),
+              SearchBox(props.cursor.cursor('search')),
               Matches(cursor));
 });
 ```
 
-As we see, a component can be created by using Omniscient. The first argument is a string representation of the component and is used for debugging, as well as Component name for React. The second argument is the component implementation it self as a function. This function is a render function. When a component should render this function is executed, and when it's return value will be the presentation of this component. The render function of a component is passed cursor, which is the cursor a parent component or the top renderer is serving. In our case we, `Search` will get passed a cursor to the entire application state through `structure.cursor()` as defined in our `render` function above.
+As we see, a component can be created by using Omniscient. The first argument is a string representation of the component and is used for debugging, as well as Component name for React. The second argument is the component implementation it self as a function. This function is a render function. When a component should render this function is executed, and when it's return value will be the presentation of this component. The render function of a component is passed cursor, which is the cursor a parent component or the top renderer is serving. In our case we, `Search` will get passed an object literal with a property of our cursor to the entire application state through `structure.cursor()` as defined in our `render` function above.
 
 As we see, `Search`, this is a small component that only outputs a division with two sub-components; `SearchBox` and `Matches`. The empty object as first argument to the React div-element is HTML metadata to the div. We see that `Matches` gets the same cursor as `Search` has (a cursor to the entire structure), as it is a representation of the entire state, but the `SearchBox` only need information about the search query. It should't concern it self with how the list is stored or handled.
 
@@ -83,7 +85,8 @@ The next natural step is to list out all the matches based on the search query -
 A list of matches in turn consist of a single `Match`. This will be a component that merely presents a javascript library as a list item with an anchor-element, like so:
 
 ```js
-var Match = component('Match', function (cursor) {
+var Match = component('Match', function (props) {
+  var cursor = props.cursor;
   return d.li({}, d.a({ href: cursor.get('url') }, cursor.get('title')));
 });
 ```
@@ -91,7 +94,10 @@ var Match = component('Match', function (cursor) {
 The `Matches` component is far more interesting, and is the heart of the application. We have to get the search query and all projects, and we have to filter the projects based on that query. The matches should be presented to the browser in a un-ordered list of elements.
 
 ```js
-var Matches = component('Matches', function (cursor) {
+var Matches = component('Matches', function (props) {
+  // get our cursor from the properties.
+  var cursor = props.cursor;
+
   // Get the value from search query
   var q = cursor.get('search');
 
@@ -122,16 +128,16 @@ var structure = immstruct({
 ... and refresh the browser, we would see only Omniscient being presented in the list. And every time we refresh the browser, this is what we see. Pure, predictable components. But altering the source code and refreshing the browser isn't really user friendly - or fast. We should create a own separate component for updating the search query.
 
 ```js
-var SearchBox = component('SearchBox', function (cursor) {
+var SearchBox = component('SearchBox', function (props) {
   return React.DOM.div({}, d.input({
     placeholder: "Search..",
-    value: cursor.deref(),
+    value: props.cursor.deref(),
     onChange: this.changeHandler
   }));
 });
 ```
 
-The `SearchBox` is easy, but we see two things here that might be new. The cursor we get passed is a cursor directly to the search string. This means that to get the string we need to de-reference the cursor by calling `cursor.deref()`. By having the value as the de-referenced cursor we have a input box with the search query text. Another thing here is the `changeHandler`. We have seen a event handler previously, but not the `onChange`. `onChange` is triggered every time the input is changed (not blurred as one might expect).
+The `SearchBox` is easy, but we see two things here that might be new. The cursor we get passed is a cursor directly to the search string. This means that to get the string we need to de-reference the cursor by calling `props.cursor.deref()`. By having the value as the de-referenced cursor we have a input box with the search query text. Another thing here is the `changeHandler`. We have seen a event handler previously, but not the `onChange`. `onChange` is triggered every time the input is changed (not blurred as one might expect).
 
 We create a small mixin that can handle the change for us. As this is javascript and we can share a context with the component through `this`. The passed cursor is available through the property `this.props.cursor` inside the mixin, and the cursor points directly to the search query in the structure.
 
@@ -145,7 +151,7 @@ var mixins = {
 };
 
 // Change our SearchBox from above to add the mixins
-var SearchBox = component('SearchBox', mixins, function (cursor) { /* same as before */ });
+var SearchBox = component('SearchBox', mixins, function (props) { /* same as before */ });
 
 ```
 
@@ -158,7 +164,7 @@ Check out the [complete source code on Github](https://github.com/omniscientjs/o
 The re-render is interesting here. We will go through, top-down, see if the components have changed. So when a new input is registered in our text field, we swap out the search query value in our structure and trigger a re-render. When the re-render happens, we see if the cursor passed to `Search` has changed, where we do:
 
 ```js
-React.renderComponent(
+React.render(
   Search(structure.cursor()),
   document.body
 );

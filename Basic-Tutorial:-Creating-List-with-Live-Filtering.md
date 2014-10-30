@@ -1,6 +1,6 @@
 If you haven't read the Omniscient introduction article yet, you should probably [read it before you get started](http://open.bekk.no/easier-reasoning-with-unidirectional-dataflow-and-immutable-data) on this tutorial. The previous article in this series introduces the concepts and architecture. In this example we will see how we can use [React](https://github.com/facebook/react), [Omniscient.js](https://github.com/omniscientjs/omniscient), and [Immutable.js](https://github.com/facebook/immutable-js) a rudimentary search filtering of javascript libraries and frameworks. You can see a [running demo on the Omniscient homepage](http://omniscientjs.github.io/examples/#search) and the [complete source code on Github](https://github.com/omniscientjs/omniscientjs.github.io/blob/master/examples/search/index.js). After we've implemented the example, we'll look into how we can debug an Omniscient application, and see what components get re-rendered.
 
-*Note: This tutorial was updated October 29. 2014, to match React `v0.12.0` and Omniscient `v2.0.0`. See the [tutorial for React `pre v0.12` and Omniscient pre `v2.0.0`](https://github.com/omniscientjs/omniscient/wiki/Basic-Tutorial:-Creating-List-with-Live-Filtering/7567f0991ce2a8915b27d375af96c4a3d41c0fe3)
+*Note: This tutorial was updated October 29. 2014, to match React `v0.12.0` and Omniscient `v2.0.0`. See the [tutorial for React `pre v0.12` and Omniscient pre `v2.0.0`](https://github.com/omniscientjs/omniscient/wiki/Basic-Tutorial:-Creating-List-with-Live-Filtering/7567f0991ce2a8915b27d375af96c4a3d41c0fe3)*
 
 For this example, we're creating a small application where we can search for different javascript libraries and frameworks. We should start by requiring the modules we want to use. A basic stack with Omniscient is React, immstruct and of course Omniscient (amd Immutable.js wrapped through immstruct).
 
@@ -72,7 +72,7 @@ Now we us start implementing `Search`, which will consist of a `SearchBox` and a
 var Search = component('Search', function (props) {
   return React.DOM.div({ },
               SearchBox(props.cursor.cursor('search')),
-              Matches(cursor));
+              Matches(props.cursor));
 });
 ```
 

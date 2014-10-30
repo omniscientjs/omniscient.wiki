@@ -155,7 +155,7 @@ var SearchBox = component('SearchBox', function (props) {
     <div>
       <input placeholder="Search.." 
              value={props.cursor.deref()}
-             onChange={this.changeHandler}
+             onChange={this.changeHandler} />
     </div>
   );
 });

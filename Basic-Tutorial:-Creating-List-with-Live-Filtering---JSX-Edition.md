@@ -1,4 +1,4 @@
-If you haven't read the Omniscient introduction article yet, you should probably [read it before you get started](http://open.bekk.no/easier-reasoning-with-unidirectional-dataflow-and-immutable-data) on this tutorial. The previous article in this series introduces the concepts and architecture. In this example we will see how we can use [React](https://github.com/facebook/react), [Omniscient.js](https://github.com/omniscientjs/omniscient), and [Immutable.js](https://github.com/facebook/immutable-js) a rudimentary search filtering of javascript libraries and frameworks. You can see a [running demo on the Omniscient homepage](http://omniscientjs.github.io/examples/#search) and the [complete source code on Github](https://github.com/omniscientjs/omniscientjs.github.io/blob/master/examples/search/index.js). After we've implemented the example, we'll look into how we can debug an Omniscient application, and see what components get re-rendered.
+If you haven't read the Omniscient introduction article yet, you should probably [read it before you get started](http://open.bekk.no/easier-reasoning-with-unidirectional-dataflow-and-immutable-data) on this tutorial. The previous article in this series introduces the concepts and architecture. In this example we will see how we can use [React](https://github.com/facebook/react), [Omniscient.js](https://github.com/omniscientjs/omniscient), and [Immutable.js](https://github.com/facebook/immutable-js) a rudimentary search filtering of javascript libraries and frameworks. You can see a [running demo on the Omniscient homepage](http://omniscientjs.github.io/examples/#search) and the [complete source code as a Gist](https://gist.github.com/mikaelbr/d54ad8871c79d15049d3). After we've implemented the example, we'll look into how we can debug an Omniscient application, and see what components get re-rendered.
 
 *Note: This tutorial is intended for React `v0.12.0` and Omniscient `v2.0.0`.*
 
@@ -181,7 +181,7 @@ var SearchBox = component('SearchBox', mixins, function (props) { /* same as bef
 
 The `changeHandler` has one small job: update the cursor with the new value of the input box. This will swap the search query in the immutable structure and through immstruct tell the application the do the re-render, as immstruct emits an event and we listen to that event and trigger render. That is it. That is our entire live filter application. It is pretty awesome and really easy to reason about - almost as simple as HTML it self. But let's think a bit about what is happening here. What happens when we re-render, and how do we debug.
 
-Check out the [complete source code on Github](https://github.com/omniscientjs/omniscientjs.github.io/blob/master/examples/search/index.js).
+Check out the [complete source code as a Gist](https://gist.github.com/mikaelbr/d54ad8871c79d15049d3).
 
 ### Analysing Re-renders
 

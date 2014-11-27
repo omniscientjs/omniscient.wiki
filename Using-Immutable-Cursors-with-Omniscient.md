@@ -1,4 +1,4 @@
-This is a small writeup on how to use [Immutable.js]()https://github.com/facebook/immutable-js and [immstruct](https://github.com/omniscientjs/immstruct). It's not strictly a Omniscient specific guide, but immstruct is often used with Omniscient and works great with it.
+This is a small writeup on how to use [Immutable.js](https://github.com/facebook/immutable-js) and [immstruct](https://github.com/omniscientjs/immstruct). It's not strictly a Omniscient specific guide, but immstruct is often used with Omniscient and works great with it.
 
 You often see the following usage:
 

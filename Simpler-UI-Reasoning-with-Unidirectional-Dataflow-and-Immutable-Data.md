@@ -1,4 +1,4 @@
-_This article was originally posted on [open.bekk.no](open.bekk.no/easier-reasoning-with-unidirectional-dataflow-and-immutable-data)_
+_This article was originally posted on [open.bekk.no](http://open.bekk.no/easier-reasoning-with-unidirectional-dataflow-and-immutable-data)_
 
 
 In this post we'll explore the thoughts behind the architecture of having small reusable components inspired by functional programming. Combine this with immutable data and we can create blazing fast, easy to understand, declarative set of views.

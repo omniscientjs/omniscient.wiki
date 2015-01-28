@@ -66,7 +66,7 @@ This works for the simple case where all the state that needs to change can be k
 
 ## Immutable Components
 
-Immutability is another concept the functional paradigm relies on. When a new value is set, the previous value isn't mutated, it still exist. Immutable objects always returns new objects with updated values, instead of the original object with a different value. This truly useful in changing environments where we have async code or even threads. If we have a reference to a object, this cannot change by a side-effect by some other part of the system.
+Immutability is another concept the functional paradigm relies on. When a new value is set, the previous value isn't mutated, it still exist. Immutable objects always returns new objects with updated values, instead of the original object with a different value. This is truly useful in changing environments where we have async code, or even threads. If we have a reference to an object, this cannot change by a side-effect by some other part of the system.
 
 ```js
 let arr  = Object.freeze([1, 2, 3]);

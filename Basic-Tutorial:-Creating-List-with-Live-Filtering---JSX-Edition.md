@@ -185,11 +185,11 @@ var SearchBox = component('SearchBox', mixins, function (props) { /* same as bef
 
 ```
 
-The `changeHandler` has one small job: to update the cursor with the new value of the input box. This will swap the search query in the immutable structure and, through immstruct's swap event, tell the application to re-render. That is it! That is our entire live filter application. It is pretty awesome and really easy to reason about - almost as simple as HTML itself.
+The `changeHandler` has one small job: to update the cursor with the new value of the input box. This will swap the search query in the immutable structure and, through immstruct's swap event, tell the application to re-render.
 
-But… let's think a bit about what is happening here. What does happen when we re-render, and how do we debug?
+That is it! That, is our entire live filter application. It is pretty awesome and really easy to reason about - almost as simple as HTML itself. Check out the [complete source code as a Gist](https://gist.github.com/mikaelbr/d54ad8871c79d15049d3).
 
-Check out the [complete source code as a Gist](https://gist.github.com/mikaelbr/d54ad8871c79d15049d3).
+But… let's think a bit about what is *happening* here. What does *happen* when we re-render? And how do we debug?
 
 ### Analysing Re-renders
 

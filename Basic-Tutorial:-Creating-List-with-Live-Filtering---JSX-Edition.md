@@ -189,11 +189,11 @@ The `changeHandler` has one small job: to update the cursor with the new value o
 
 That is it! That, is our entire live filter application. It is pretty awesome and really easy to reason about - almost as simple as HTML itself. Check out the [complete source code as a Gist](https://gist.github.com/mikaelbr/d54ad8871c79d15049d3).
 
-But… let's think a bit about what is *happening* here. What does *happen* when we re-render? And how do we debug?
+To wrap it up, let's review what is *happening* here. What does *happen* when we re-render? And, just for the sake of it, how do we debug things?
 
-### Analysing Re-renders
+### Analyzing re-renders
 
-The re-render is interesting here. We will go through, top-down, see if the components have changed. So when a new input is registered in our text field, we swap out the search query value in our structure and trigger a re-render. When the re-render happens, we see if the cursor passed to `Search` has changed, where we do:
+The re-render process is interesting. We will go through it, top-down, to see if the components have changed and how the react. So, when a new input is registered in our text field, the `onChange` handler kicks in and we swap out the search query value in our immutable structure, which causes a "swap" event to be emitted. As we are listening for such events, it triggers a re-render of the root component. Let's check whether the cursor passed to `Search` has changed:
 
 ```js
 React.render(
@@ -202,16 +202,16 @@ React.render(
 );
 ```
 
-It has changed, as a part of the object has changed. So we do a re-render. The component function is executed, and we again see if `SearchBox` and `Matches` has changed. Both have changed, as both have access to the search query, so we trigger a re-render on both of them. The search box simply renders out the new updated state to the browser, setting input value, but the `Matches` how ever, generates a new list of sub-components, by filtering all javascript projects based on the search query.
+It has changed indeed, because the object has changed somehow and this is a cursor to the whole object. So, we actually do a re-render. The component's render function is executed, and as it creates two sub-components, we again check whether `SearchBox` and `Matches`' cursors have changed. Both have changed, as both have access to the search query and the search query has changed, so we trigger a re-render of both components. The search box simply renders out the new updated state to the browser, whereas the `Matches` list generates a new list of sub-components by filtering all javascript projects based on the search query.
 
-If we activate the Omniscient debugger, we can see what happens next:
+We can activate the Omniscient debugger to better see what happens next:
 
 ```js
-// Activate debug-modus
+// Activate debug-mode
 component.debug();
 ```
 
-While having the debug-mode activated, we try to go from `e` to `en` in the input box. We should get 4 results. The debug output is
+While having the debug-mode activated, let's try to go from `e` to `en` in the input box. We should get 4 results. The debug output is:
 
 ```
 <Search>: shouldComponentUpdate => true (cursors have changed)
@@ -226,7 +226,7 @@ While having the debug-mode activated, we try to go from `e` to `en` in the inpu
 <Match key=match-Moment>: shouldComponentUpdate => false
 ```
 
-We see that all the parent components and the SearchBox are re-rendered. What is interesting is that none the `Match` components isn't re-rendering. `Matches` re-renders, and removes several elements that doesn't match our query. The libraries that do match our query, is outputed but they havent changed, so they don't re-render - they just remain from the previous render.
+We see that all the "top" components are re-rendered (`Search`, `SearchBox` and `Matches`). What is interesting is that not all of the `Match` components are re-rendering. While `Matches` re-renders, it removes several elements that doesn't match our query. The libraries that do match our query are considered for re-rendering but, as they haven't changed, they don't actually re-render - they just remain from the previous render.
 
 If we remove a letter from the search query (making it `e` again), the debug-output for the `Match` component show:
 
@@ -243,10 +243,12 @@ If we remove a letter from the search query (making it `e` again), the debug-out
 <Match key=match-Express>: render
 ```
 
-We can see that all the components that matched the previous query are still unchanged, and only the new components get rendered.
+We can see that all the components that matched the previous query are still there, unchanged, and only the new components get rendered.
 
 ## Summary
 
-This has been a introductory tutorial for how we can use Omniscient and React to make applications. The application we created in this tutorial, was fairly naïve and doesn't face the problems of real life. It is very rare we can have code as clean and small as this, but this shows, at the most basic level, how we can reason about a component based, top-down rendered, UI. It can be challenging at first, to switch out our "traditional" way of designing Javascript software, and having a loop that iterates everytime we make a small change. It also might seem like this would be slow and un-optimized, but the smart implementation of React and the reference checks of Omniscient and Immutable.js will actually allow us to create fast, responsive, applications. You can see more [example source codes on Github](https://github.com/omniscientjs/omniscientjs.github.io/tree/master/examples) or [try them out on the Omniscient homepage](http://omniscientjs.github.io/examples). On the Omniscient homepage, you can also see how the immutable structure state is changing over the course of the application life time.
+This has been a introductory tutorial for how we can use Omniscient and React to make applications. The application we created in this tutorial was fairly naive and doesn't face all the problems of real life use-cases. It is very rare we can have code as clean and small as this, but this shows, at the most basic level, how we can reason about a component based, top-down rendered, efficient UI.
+
+It can be challenging at first to switch out our "traditional" way of designing JavaScript software, and having a loop that iterates every time we make a small change. It also might seem like this would be slow and suboptimal, by far, but the smart implementation of React and the reference checks of Omniscient and Immutable.js will actually allow us to create fast, responsive applications. You can see more [example source codes on Github](https://github.com/omniscientjs/omniscientjs.github.io/tree/master/examples) or [try them out on the Omniscient homepage](http://omniscientjs.github.io/examples). On the Omniscient homepage, you can also see how the immutable structure state is changing over the course of the application in real time.
 
 If you have any comments on this architecture, think this is a horrible idea, or simply have questions about Omniscient, you can reach out on [Github issues](https://github.com/omniscientjs/omniscient/issues) or ping us at Twitter: [@mikaelbrevik](https://twitter.com/mikaelbrevik) and [@torgeir](https://twitter.com/torgeir).

@@ -1,16 +1,16 @@
-If you haven't read the Omniscient introduction article yet, you should probably [read it before you get started](http://open.bekk.no/easier-reasoning-with-unidirectional-dataflow-and-immutable-data) on this tutorial. The previous article in this series introduces the concepts and architecture. In this example we will see how we can use [React](https://github.com/facebook/react), [Omniscient.js](https://github.com/omniscientjs/omniscient), and [Immutable.js](https://github.com/facebook/immutable-js) a rudimentary search filtering of javascript libraries and frameworks. You can see a [running demo on the Omniscient homepage](http://omniscientjs.github.io/examples/#search) and the [complete source code as a Gist](https://gist.github.com/mikaelbr/d54ad8871c79d15049d3). After we've implemented the example, we'll look into how we can debug an Omniscient application, and see what components get re-rendered.
+If you haven't read the Omniscient introduction article yet, you should probably [read it before you get started](http://open.bekk.no/easier-reasoning-with-unidirectional-dataflow-and-immutable-data) on this tutorial. The previous article in this series introduces the concepts and architecture. In this example, we will see how we can use [React](https://github.com/facebook/react), [Omniscient.js](https://github.com/omniscientjs/omniscient), and [Immutable.js](https://github.com/facebook/immutable-js) to build a rudimentary filtering-based search application. You can see a [running demo on the Omniscient homepage](http://omniscientjs.github.io/examples/#search), and the [complete source code as a Gist](https://gist.github.com/mikaelbr/d54ad8871c79d15049d3). After we've implemented the example, we'll look into how we can debug an Omniscient application, and see what components get re-rendered.
 
 *Note: This tutorial is intended for React `v0.12.0` and Omniscient `v2.0.0`.*
 
-For this example, we're creating a small application where we can search for different javascript libraries and frameworks. We should start by requiring the modules we want to use. A basic stack with Omniscient is React, immstruct and of course Omniscient (amd Immutable.js wrapped through immstruct).
+For this example, we're creating a small application where we can search for different javascript libraries and frameworks from a list. We should start by requiring the modules we want to use. A basic stack with Omniscient consists of React, immstruct (which wraps Immutable.js) and of course Omniscient itself.
 
 ```js
 var React     = require('react'),
-    immstruct = require('immstruct'),
+    immstruct = require('immstruct'), // wrapped Immutable.js
     component = require('omniscient');
 ```
 
-To show a list of different javascript projects, we should have a top structure with our data defined as a immutable structure. We are creating a list of different project and their URLs, but also a empty string with `search`. This will be the current search query, that we want as an active filter. The entire application state is defined in that structure alone. If we wanted, we could have started the application with a predefined search – making it easier to test and demo.
+To show a list of different javascript projects, we should have a top structure with our data defined as a immutable structure. We need a list of different projects and their URLs, but also a string which will be the current search query, that will behave as an active filter. The entire application state is defined in that structure alone. If we wanted, we could have started the application with a predefined search instead of an empty string – making it easier to test and demo.
 
 ```js
 var structure = immstruct({

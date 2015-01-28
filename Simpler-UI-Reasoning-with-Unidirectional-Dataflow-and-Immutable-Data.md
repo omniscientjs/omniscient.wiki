@@ -106,7 +106,7 @@ var App = component(function (info) {
 render(App(info), document.body);
 ```
 
-We see that the two sub-components, `User` and `Header`, don't have any knowledge to each other or the information they possess. They are only concerned about them self and the information they possess. This is really good for reducing complexity and dividing problems, but if we have a immutable state on the top and change it, how can we re-render it?
+We see that the two sub-components, `User` and `Header`, don't have any knowledge to each other or the information they possess. They are only concerned about themselves and the information they possess. This is really good for reducing complexity and dividing problems, but if we have a immutable state on the top and change it, how can we re-render it?
 
 As we have pure functions, we can swap out the entire immutable structure on the top, and do a re-render.
 
@@ -270,13 +270,13 @@ React.render(App(structure.cursor()), document.body);
 
 If we combine the Virtual DOM diff-ing of React, the object reference checks of immutable data and the thought pattern of Omniscient, we get a really fast top-down rendering with only representing state in the top of our modules or application.
 
-In the case of the example above, the `App` component will have changed data, as one of it's children is changed, but the React DOM diff will see that the HTML-element it self hasn't changed so it won't actually manipulate the DOM. And the `Header` component won't even check to see if the DOM has changed, as the data it is being passed hasn't changed at all.
+In the case of the example above, the `App` component will have changed data, as one of it's children is changed, but the React DOM diff will see that the HTML-element itself hasn't changed so it won't actually manipulate the DOM. And the `Header` component won't even check to see if the DOM has changed, as the data it is being passed hasn't changed at all.
 
 This looks pretty good. We can easily reason with the application flow, it feels like regular markup, just in Javascript. We can have small reusable components with sharable mixins, and we won't have to handle the DOM at all – and it is really fast. Best of all, we can store the application state at the top, and given that structure the application will always turn out the same. We could even store the current state and pick it up from here after a refresh or even a server restart. This is pretty awesome for testing and developing as well.
 
-However, this relies on always changing the structure on the top, but this is often not the case. Actually, we're usually far down in a sub-component tree when we want to make changes; like deleting a comment in a list of comments in a list of posts in a site. We want to be able to swap values some where down in the structure and do a re-render from top-down. We can add a new dependency called [immstruct](https://github.com/omniscientjs/immstruct).
+However, this relies on always changing the structure on the top, but this is often not the case. Actually, we're usually far down in a sub-component tree when we want to make changes; like deleting a comment in a list of comments in a list of posts in a site. We want to be able to swap values somewhere down in the structure and do a re-render from top-down. To handle this, we can add a new dependency called [immstruct](https://github.com/omniscientjs/immstruct).
 
-Immstruct is the last piece of the puzzle. It is a minimised wrapper for [Immutable.js](https://github.com/facebook/immutable-js), which allows us to get an event when a value has been swapped in the immutable structure. In addition we can easily create and re-retrieve a structure through keys - allowing us to access a structure from different modules. Let's see how we would update the username by clicking it, following our previous example.
+Immstruct is the last piece of the puzzle. It is a minimized wrapper for [Immutable.js](https://github.com/facebook/immutable-js), which allows us to get an event when a value has been swapped in the immutable structure. In addition, we can easily create and re-retrieve a structure through keys - allowing us to access a structure from different modules. Let's see how we would update the username by clicking it, following our previous example.
 
 ```js
 var React     = require('react'),

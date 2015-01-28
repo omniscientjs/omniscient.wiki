@@ -140,7 +140,7 @@ var Matches = component('Matches', function (props) {
 });
 ```
 
-Even this, the main part of our application, shouldn't do anything that is not related to the presentation. We only want to present the items that match our search query, so we filter the list of libraries and only select those that contains our search query, either in the name or the URL. Now we actually have a working filterable list of javascript projects, we just don't have a way of filtering. But if we try to change our initial search query like so:
+Even this, the main part of our application, shouldn't do anything that is not related to the presentation. We only want to present the items that match our search query, so we filter the list of libraries to select those that contains our search query (either in the name or the URL) and present them in the returned element. If we try to change our initial search query, like so:
 
 ```js
 var structure = immstruct({
@@ -149,7 +149,9 @@ var structure = immstruct({
 });
 ```
 
-... and refresh the browser, we would see only Omniscient being presented in the list. And every time we refresh the browser, this is what we see. Pure, predictable components. But altering the source code and refreshing the browser isn't really user friendly - or fast. We should create a own separate component for updating the search query.
+... and refresh the browser, we would see only the Omniscient library being presented in the list. And every time we refresh the browser, this is what we would see. Pure, predictable components.
+
+Ok, but altering the source code and refreshing the browser isn't really user friendly - nor fast. We should create a separate component for updating the search query, the infamous search box:
 
 ```js
 var SearchBox = component('SearchBox', function (props) {
@@ -163,14 +165,16 @@ var SearchBox = component('SearchBox', function (props) {
 });
 ```
 
-The `SearchBox` is easy, but we see two things here that might be new. The cursor we get passed is a cursor directly to the search string. This means that to get the string we need to de-reference the cursor by calling `props.cursor.deref()`. By having the value as the de-referenced cursor we have a input box with the search query text. Another thing here is the `changeHandler`. We have seen a event handler previously, but not the `onChange`. `onChange` is triggered every time the input is changed (not blurred as one might expect).
+The `SearchBox` component is an easy one, but we see two things here that might be new. The cursor we get passed is a cursor that directly references the search string. This means that to get the string, we need to de-reference the cursor by calling `props.cursor.deref()`. By having the value as the de-referenced cursor, we gain an input box with the search query text - yeah! Another thing here is the `changeHandler`. We have seen an event handler previously, but not the `onChange` thing. `onChange` is triggered every time the input is changed (but not blurred, as one might expect).
 
-We create a small mixin that can handle the change for us. As this is javascript and we can share a context with the component through `this`. The passed cursor is available through the property `this.props.cursor` inside the mixin, and the cursor points directly to the search query in the structure.
+Let's create a small mixin that can handle this kind of change for us. As this is javascript and we have lexical scoping, we can easily share a context with the component through `this` when using the mixin from within the component. The passed cursor is available through the property `this.props.cursor` inside the mixin, and the cursor points directly to the search query in the structure.
 
 ```js
 var mixins = {
   changeHandler: function (e) {
     this.props.cursor.update(function (currentSearch) {
+      // We don't actually need the current value (currentSearch),
+      // let's just replace it!
       return e.currentTarget.value;
     });
   }
@@ -181,7 +185,9 @@ var SearchBox = component('SearchBox', mixins, function (props) { /* same as bef
 
 ```
 
-The `changeHandler` has one small job: update the cursor with the new value of the input box. This will swap the search query in the immutable structure and through immstruct tell the application the do the re-render, as immstruct emits an event and we listen to that event and trigger render. That is it. That is our entire live filter application. It is pretty awesome and really easy to reason about - almost as simple as HTML it self. But let's think a bit about what is happening here. What happens when we re-render, and how do we debug.
+The `changeHandler` has one small job: to update the cursor with the new value of the input box. This will swap the search query in the immutable structure and, through immstruct's swap event, tell the application to re-render. That is it! That is our entire live filter application. It is pretty awesome and really easy to reason about - almost as simple as HTML itself.
+
+But… let's think a bit about what is happening here. What does happen when we re-render, and how do we debug?
 
 Check out the [complete source code as a Gist](https://gist.github.com/mikaelbr/d54ad8871c79d15049d3).
 

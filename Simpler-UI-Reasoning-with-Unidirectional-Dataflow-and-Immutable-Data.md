@@ -140,7 +140,7 @@ structure.user    //=> 'Dr. Brown'
 newStructure.user //=> 'Doc'
 ```
 
-We can use this to be smarter about what we we want to re-render. If we instead of passing the actual data into components and sub-components, we pass on cursors to these values, and components have a function deciding whether or not to re-render simply based on if a the passed cursor points to the same value as previous passed cursor. If the data hasn't change, there shouldn't be any need of re-rendering a component. And remember, as this is a simple object reference check, it is lightning fast.
+We can use this to be smarter about what we want to re-render. Instead of passing the actual data into components and sub-components, we pass on cursors to these values. Components have a function deciding whether to re-render, simply based on if the newly passed cursor points to the same value as the previous passed cursor. If the data hasn't change, there shouldn't be any need of re-rendering. Remember, as this is a simple object reference check, it is lightning fast.
 
 ```js
 // Create a immutable object

@@ -35,7 +35,7 @@ var structure = immstruct({
 });
 ```
 
-We could also load the data lazily. This is a operation that shouldn't be a part of our UI, but a separate module handling models and collections. We could send a cursor to where we want the data populated using Immutable.js. For instance:
+We could also load the data lazily. This is an operation that shouldn't be a part of our UI, but rather of a separate module handling models and collections. We could send a cursor to where we want the data populated, using Immutable.js. For instance:
 
 ```js
 var storage = require('./storage');
@@ -45,36 +45,38 @@ var structure = immstruct({
   libs: [ ]
 });
 
-// This uses AJAX and swaps the empty libs list
-// in our structure to a new one with the new models.
+// fetchLibraries could use AJAX; it swaps the empty libs list
+// in our structure to a new one containing the new models.
 storage.fetchLibraries(structure.cursor('libs'));
 ```
 
-There would't be any need for doing anything else. If our `fetchLibraries` method swapped the value in our structure, we would get an event from `immstruct` telling us that a value has been swapped in the data structure. We should re-render if this happens.
+There would't be any need for doing anything else: if our `fetchLibraries` method swapped the value in our structure, we would get an event from `immstruct` telling us that a value has been swapped in the data structure. We should re-render if this happens.
+
+The code for rendering the application starts like this:
 
 ```js
-render();
-structure.on('swap', render);
-
 function render () {
   React.render(
     <Search.jsx cursor={structure.cursor()} />,
     document.body
   );
 }
+
+render();
+structure.on('swap', render);
 ```
 
-Remember, `structure` is the immutable structure we created, and it emits event, `swap`, using immstruct, when this event is emitted, we want to re-render the entire component tree, starting with a top parent component. We'll call it `Search` in this example.
+Remember, `structure` is the immutable structure we created to hold the application data. It emits event, `swap` (this feature comes from immstruct), when this event is emitted; in response, we will want to re-render the entire component tree, starting with a top parent component. Let's call it `Search` in this example.
 
-Note the `.jsx` suffix in the render-function. This is different than [using non-JSX](https://github.com/omniscientjs/omniscient/wiki/Basic-Tutorial:-Creating-List-with-Live-Filtering). This is to get the actual component, and not the element. JSX compiles this file and converts the Component to an element itself. So when you use Omniscient with JSX, you need to retrieve the actual React component. You could also do something like
+You may have noticed the `.jsx` suffix to `Search` in the render-function. This is different than [using non-JSX](https://github.com/omniscientjs/omniscient/wiki/Basic-Tutorial:-Creating-List-with-Live-Filtering). This is to get the actual component, and not the returned element. JSX compiles this file and converts the Component to an element, but when you use Omniscient with JSX, you need to retrieve the actual React component, hence the suffix. You could also do something like:
 
 ```js
 Search = Search.jsx;
 ```
 
-And after this point, `Search` is always a JSX compatible component.
+And after this point, `Search` would always be JSX-compatible component.
 
-Now we us start implementing `Search`, which will consist of a `SearchBox` and a set of `Matches`. This is pretty straight forward, we are simply making HTML elements and describing our view in a declarative way using components. Much like doing markup.
+Now, let us start implementing `Search`, which will consist of a `SearchBox` and a set of `Matches`. This is pretty straightforward: we are simply making HTML elements and describing our view in a declarative way, using components. Much like doing… HTML markup:
 
 ```js
 var Search = component('Search', function (props) {
@@ -87,13 +89,13 @@ var Search = component('Search', function (props) {
 });
 ```
 
-As we see, a component can be created by using Omniscient. The first argument is a string representation of the component and is used for debugging, as well as Component name for React. The second argument is the component implementation it self as a function. This function is a render function. When a component should render this function is executed, and when it's return value will be the presentation of this component. The render function of a component is passed cursor, which is the cursor a parent component or the top renderer is serving. In our case we, `Search` will get passed an object literal with a property of our cursor to the entire application state through `structure.cursor()` as defined in our `render` function above.
+As we see, a component is created using Omniscient's `component` function. Its first argument is a string representation of the component and is used for debugging as well as the component's name in React. The second argument is the component implementation itself, provided as a function. This function is a render* function: it returns a React element (here, a div). When a component should render, this *render function is executed, and its return value will be the representation of the component. The render function of a component is passed a cursor, which is the cursor a parent component (or the top renderer) is serving. In our case, `Search` being the top-level component, it will get passed an object literal with a property of our cursor to the entire application state: `structure.cursor()`, as defined in our main `render` helper function above.
 
-As we see, `Search`, this is a small component that only outputs a division with two sub-components; `SearchBox` and `Matches`. The empty object as first argument to the React div-element is HTML metadata to the div. We see that `Matches` gets the same cursor as `Search` has (a cursor to the entire structure), as it is a representation of the entire state, but the `SearchBox` only need information about the search query. It should't concern it self with how the list is stored or handled.
+As we can see, `Search` is a small component that actually outputs a combination of two sub-components: `SearchBox` and `Matches`. The empty object as first argument to the React div-element is HTML metadata to the div. We see that `Matches` gets the same cursor `Search` has (a cursor to the entire structure), as it needs a representation of the entire state, but `SearchBox` only needs information about the search query, hence the "sub-cursor" to "search" (it should not concern itself with how the list is stored, handled or what it contains).
 
-The next natural step is to list out all the matches based on the search query - as is the main part of our application. We don't have any way of altering the search query yet, but that doesn't matter. We have the search query as a value inside our global application state, and with it being empty, we should list out all our javascript projects.
+The next natural step is to list out all the matches based on the search query, which is the main feature of our application. We don't have any way of altering the search query yet, but that doesn't matter. We have the search query as a value inside our global application state, and with it being empty, we should list out *all* our javascript projects.
 
-A list of matches in turn consist of a single `Match`. This will be a component that merely presents a javascript library as a list item with an anchor-element, like so:
+A list of matches consist in a list of `Match` components. `Match` will be a component that merely presents a javascript library as a list item, with an anchor-element to open the library's homepage, like so:
 
 ```js
 var Match = component('Match', function (props) {
@@ -106,7 +108,7 @@ var Match = component('Match', function (props) {
 });
 ```
 
-The `Matches` component is far more interesting, and is the heart of the application. We have to get the search query and all projects, and we have to filter the projects based on that query. The matches should be presented to the browser in a un-ordered list of elements.
+The `Matches` component (the list of matches) is far more interesting, and is the heart of the application. To do its work, it needs: the search query, the list of projects, and a way to filter the projects based on the search query. The matches should be presented to the browser as an un-ordered list of elements.
 
 ```js
 var Matches = component('Matches', function (props) {

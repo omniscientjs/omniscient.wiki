@@ -89,7 +89,7 @@ var info = deepFreeze({
 
 var User = component(function (user) {
   // only access to user information
-  return text(null, 'Username: ' + user);
+  return text(null, 'Username: ' + user.name);
 });
 
 var Header = component(function (site) {

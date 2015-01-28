@@ -179,8 +179,7 @@ This would prevent `Header` from re-rendering, as the cursor passed to `Header` 
 
 ## Code Reuse and Shareability
 
-We can often have a set of operations that different components can rely on. Operations that are generic enough so two different components can have the same implementation, but we wouldn't want to copy this code or having these component share state in any way. To solve this we can use mixins. Components can have one or more attached functions that we can call internally, these are called mixins. This way we can compose different sets of mixins and share mixins cross components, attaching the operations to each component. Same implementation, but not any shared context.
-
+We can often have a set of operations that different components can rely on. Operations that are generic enough so two different components can have the same implementation, but we wouldn't want to copy this code or having those components share state in any way. To solve this, we can use mixins. Components can have one or more *attached* functions that we can call internally, the so-called mixins. This way, we can compose different sets of mixins and share mixins across components, attaching the "reusable operations" to each component. Same implementation, but not any shared context.
 
 ```js
 var clickMixins = {

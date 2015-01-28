@@ -165,9 +165,9 @@ var SearchBox = component('SearchBox', function (props) {
 });
 ```
 
-The `SearchBox` component should be an easy one, but we can see two things here that might be new. The cursor we get passed is a cursor that directly references the search string. To get the string, there is no `get` function as we used earlier to get nested properties, we instead need to de-reference the cursor by calling `props.cursor.deref()`. Another thing here is the `changeHandler`. We have seen an event handler previously, but not the `onChange` thing. `onChange` is triggered every time the input is changed (but not blurred, as one might expect).
+The `SearchBox` component should be an easy one, but we can see two things here that might be new. The cursor we get passed in the props is a cursor that *directly* references the search string. To get that string, for there is no `get` function as we used earlier (to get nested properties), we instead need to de-reference the cursor by calling `props.cursor.deref()`. Another thing here is the `changeHandler`. We have seen an event handler previously, but not the `onChange` thing. `onChange` is triggered every time the input is changed (but not blurred, as one might expect).
 
-Let's create a small mixin that can handle this kind of change for us. As this is javascript and we have lexical scoping, we can easily share a context with the component through `this` when using the mixin from within the component. The passed cursor is available through the property `this.props.cursor` inside the mixin, and the cursor points directly to the search query in the structure.
+Let's create a small mixin that can handle this kind of change for us. As this is javascript and we have lexical scoping, we can easily share a context with the component through `this` when using the mixin from within the component. The passed cursor will be available through the property `this.props.cursor` inside the mixin, as expected, and in that case, the cursor points directly to the search query in the structure, so we can update it right away:
 
 ```js
 var mixins = {

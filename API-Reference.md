@@ -123,3 +123,87 @@ component.debug(/MyComponent/i, function (debugMessage) {
   saveMessageToFile(debugMessage);
 });
 ```
+
+## `component.shouldComponentUpdate`
+
+This is the mixin used to determine if a component should update or not. If you like the architectural concept of Omniscient, but not the syntactic sugar, you can override the `shouldComponentUpdate` of your vanilla React component with this mixin, and you can use cursors!
+
+You can also directly require the mixin, to save bytes in your source code:
+
+```js
+var shouldComponentUpdate = require('omniscient/shouldupdate');
+```
+
+### Example
+
+Through omniscient:
+```js
+var shouldComponentUpdate = require('omniscient').shouldComponentUpdate;
+
+var MyComponent = React.createClass({
+   mixins: [{ shouldComponentUpdate: shouldComponentUpdate }],
+  render: function () { /* your render function */ }
+```
+
+Requiring directly 
+```js
+var shouldComponentUpdate = require('omniscient/shouldupdate');
+
+var MyComponent = React.createClass({
+   mixins: [{ shouldComponentUpdate: shouldComponentUpdate }],
+  render: function () { /* your render function */ }
+```
+
+
+## `component.withDefaults([Object: defaults])`
+
+You can create a "local" instance of the Omniscient component creator by using the `.withDefaults` methods. This also allows you to override any defaults that Omniscient uses to check equality of objects, unwrap cursors, etc. See below on section about defaults for what to override.
+
+### "Sandboxed" component Example
+```js
+var component = require('omniscient');
+
+// Create a local component factory with "normal" defaults
+var localComponent = component.withDefaults();
+localComponent.foo = 'foo';
+
+assert(localComponent.foo !== component.foo);
+```
+
+**You can use all the functions on local `omniscient` instances as you can on regular instances**
+
+
+### Omniscient Defaults
+
+This is an overview of all properties that can be overridden in Omniscient. All properties are functions that have default implementations, and can be overwritten (just for the local component which is returned). 
+
+```js
+var component = require('omniscient');
+
+var localComponent = component.withDefaults({
+  shouldComponentUpdate: function(nextProps, nextState), // check update
+  isCursor: function(cursor), // check if is props
+  isEqualCursor: function (oneCursor, otherCursor), // check cursor
+  isEqualState: function (currentState, nextState), // check state
+  isEqualProps: function (currentProps, nextProps), // check props
+  unCursor: function (cursor) // convert from cursor to object
+});
+```
+
+## `shouldComponentUpdate.withDefaults([Object: defaults])`
+
+As with the component creator, you can create local instances of `shouldComponentUpdate` with overwritten defaults. Actually, most functions you can override on `component` object, is just passed on to `shouldComponentUpdate`.
+
+This is a complete overview of the defaults you can override on `shouldComponentUpdate`:
+
+```js
+var shouldComponentUpdate = require('omniscient/shouldupdate');
+
+var localShouldUpdate = shouldComponentUpdate.withDefaults({
+  isCursor: function(cursor), // check if is props
+  isEqualCursor: function (oneCursor, otherCursor), // check cursor
+  isEqualState: function (currentState, nextState), // check state
+  isEqualProps: function (currentProps, nextProps), // check props
+  unCursor: function (cursor) // convert from cursor to object
+});
+```

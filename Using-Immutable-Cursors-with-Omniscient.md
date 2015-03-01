@@ -1,3 +1,15 @@
+
+All documentation moved to site: 
+- Guides: https://github.com/omniscientjs/omniscientjs.github.io/tree/master/_guides
+- Tutorials: https://github.com/omniscientjs/omniscientjs.github.io/tree/master/_tutorials
+
+On site: 
+- Guides: http://omniscientjs.github.io/guides/
+- Tutorials: http://omniscientjs.github.io/tutorials/
+
+
+---
+
 This is a small writeup on how to use [Immutable.js](https://github.com/facebook/immutable-js) and [immstruct](https://github.com/omniscientjs/immstruct). It's not strictly a Omniscient specific guide, but immstruct is often used with Omniscient and works great with it.
 
 You often see the following usage:

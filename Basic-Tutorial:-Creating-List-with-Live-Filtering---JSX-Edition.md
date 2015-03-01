@@ -1,3 +1,14 @@
+
+All documentation moved to site: 
+- Guides: https://github.com/omniscientjs/omniscientjs.github.io/tree/master/_guides
+- Tutorials: https://github.com/omniscientjs/omniscientjs.github.io/tree/master/_tutorials
+
+On site: 
+- Guides: http://omniscientjs.github.io/guides/
+- Tutorials: http://omniscientjs.github.io/tutorials/
+
+---
+
 If you haven't read the Omniscient introduction article yet, you should probably [read it before you get started](http://open.bekk.no/easier-reasoning-with-unidirectional-dataflow-and-immutable-data) on this tutorial. The previous article in this series introduces the concepts and architecture. In this example, we will see how we can use [React](https://github.com/facebook/react), [Omniscient.js](https://github.com/omniscientjs/omniscient), and [Immutable.js](https://github.com/facebook/immutable-js) to build a rudimentary filtering-based search application. You can see a [running demo on the Omniscient homepage](http://omniscientjs.github.io/examples/#search), and the [complete source code as a Gist](https://gist.github.com/mikaelbr/d54ad8871c79d15049d3). After we've implemented the example, we'll look into how we can debug an Omniscient application, and see what components get re-rendered.
 
 *Note: This tutorial is intended for React `v0.12.0` and Omniscient `v2.0.0`.*

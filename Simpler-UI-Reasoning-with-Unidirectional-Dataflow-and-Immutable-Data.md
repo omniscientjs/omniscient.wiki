@@ -1,5 +1,17 @@
 _This article was originally posted on [open.bekk.no](http://open.bekk.no/easier-reasoning-with-unidirectional-dataflow-and-immutable-data)_
 
+---
+
+All documentation moved to site: 
+- Guides: https://github.com/omniscientjs/omniscientjs.github.io/tree/master/_guides
+- Tutorials: https://github.com/omniscientjs/omniscientjs.github.io/tree/master/_tutorials
+
+On site: 
+- Guides: http://omniscientjs.github.io/guides/
+- Tutorials: http://omniscientjs.github.io/tutorials/
+
+
+---
 
 In this post we'll explore the thoughts behind the architecture of having small reusable components inspired by functional programming. Combine this with immutable data and we can create blazing fast, easy to understand, declarative set of views.
 

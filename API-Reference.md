@@ -1,3 +1,18 @@
+
+All documentation moved to site: 
+- Guides: https://github.com/omniscientjs/omniscientjs.github.io/tree/master/_guides
+- Tutorials: https://github.com/omniscientjs/omniscientjs.github.io/tree/master/_tutorials
+
+On site: 
+- Guides: http://omniscientjs.github.io/guides/
+- Tutorials: http://omniscientjs.github.io/tutorials/
+
+---
+
+API Reference is now generated from code comments.
+
+--- 
+
 Given that:
 
 ```

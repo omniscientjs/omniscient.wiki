@@ -1,3 +1,4 @@
+## Deprecated. See http://omniscientjs.github.io/tutorials/02-editing-basic-tutorial-creating-list-with-live-filtering-jsx-edition/
 
 All documentation moved to site: 
 - Guides: https://github.com/omniscientjs/omniscientjs.github.io/tree/master/_guides
